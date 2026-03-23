@@ -1,0 +1,44 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5442/users_db
+    username: admin_db
+    password: admin123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+      database: 0
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000   # 10 minutes
+      cache-null-values: false
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    com.usermanagement: DEBUG

@@ -1,1 +1,6 @@
-spring.application.name=user-manangement-system
+spring:
+  application:
+    name: user-manangement-system
+
+  profiles:
+    active: dev

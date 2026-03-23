@@ -1,34 +1,47 @@
 package com.usermanagement.domain.user.entity;
 
+import com.usermanagement.common.audit.Auditable;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-import javax.management.relation.Role;
 import java.util.Set;
 import java.util.UUID;
 
 @Entity
 @Table(name = "users")
-@Data
+@Getter
+@Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class User {
+public class User extends Auditable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(nullable = false, unique = true)
     private String username;
+
+    @Column(nullable = false, unique = true)
     private String email;
+
     private String password;
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(
-            name = "user_roles",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
-    private Set<Role> roles;
+    private String firstName;
+    private String lastName;
+    private String phoneNumber;
+
+    private Integer loginAttempts = 0;
+
+    private Boolean isEnabled = true;
+    private Boolean isDeleted = false;
+
+    private Boolean isAccountNonLocked = true;
+
+    private Boolean isPasswordChangeRequired = true;
+
+    private java.time.LocalDateTime lastLoginAt;
+
+    private java.time.LocalDateTime passwordChangedAt;
 }

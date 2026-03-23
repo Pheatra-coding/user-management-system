@@ -1,21 +1,14 @@
 package com.usermanagement.common.response;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-public class ApiResponse {
+@NoArgsConstructor
+@Builder
+public class ApiResponse<T> {
 
     private boolean success;
     private String message;
-    private Object data;
-
-    // Optional convenience constructor without data
-    public ApiResponse(boolean success, String message) {
-        this.success = success;
-        this.message = message;
-    }
+    private T data;
 }
